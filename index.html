@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>SykanCraft</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="msapplication-TileColor" content="#da532c" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      property="description"
+      content="A web-based voxel sandbox built with THREE.js"
+    />
+    <meta
+      property="og:title"
+      content="SykanCraft - A web-based voxel sandbox"
+    />
+    <meta
+      property="og:description"
+      content="A web-based voxel sandbox built with THREE.js"
+    />
+    <meta
+      property="og:image"
+      content=""
+    />
+    <meta property="og:url" content="" />
+    <meta
+      name="twitter:image"
+      content=""
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="SykanCraft - A web-based voxel sandbox"
+    />
+    <meta
+      name="twitter:description"
+      content="A web-based voxel sandbox built with THREE.js"
+    />
+  </head>
+  <body>
+    <div id="debug">
+      <div class="stat" id="player-pos-x"></div>
+      <div class="stat" id="player-pos-y"></div>
+      <div class="stat" id="player-pos-z"></div>
+      <div class="stat" id="triangle-count"></div>
+      <div class="stat" id="render-calls"></div>
+      <div class="stat" id="world-seed"></div>
+    </div>
+    <div id="ui">
+      <svg
+        id="cursor"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M3 12H21M12 3L12 21" stroke="white" stroke-width="2" />
+      </svg>
+      <div id="toolbar">
+        <img id="toolbar-bg" src="gui/toolbar.png" />
+        <img id="toolbar-active-border" src="gui/toolbar_active.png" />
+        <div class="toolbar-slot" id="toolbar-slot-1"></div>
+        <div class="toolbar-slot" id="toolbar-slot-2"></div>
+        <div class="toolbar-slot" id="toolbar-slot-3"></div>
+        <div class="toolbar-slot" id="toolbar-slot-4"></div>
+        <div class="toolbar-slot" id="toolbar-slot-5"></div>
+        <div class="toolbar-slot" id="toolbar-slot-6"></div>
+        <div class="toolbar-slot" id="toolbar-slot-7"></div>
+        <div class="toolbar-slot" id="toolbar-slot-8"></div>
+        <div class="toolbar-slot" id="toolbar-slot-9"></div>
+      </div>
+    </div>
+    <div id="menu">
+      <div id="loading">
+        <p>Loading Level</p>
+        <p>Generating terrain</p>
+        <div id="loading-progress">
+          <div id="loading-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+    <div id="pause">
+      <div id="main-menu">
+        <img id="logo" src="logo.png" />
+        <div>
+          <div id="buttons">
+            <div class="mc-button full" tabindex="0" role="button">
+              <div id="resume" class="title">Back to Game</div>
+            </div>
+            <div class="mc-button full" tabindex="0" role="button">
+              <div id="render-distance" class="title">
+                Render Distance: 18 chunks
+              </div>
+              <input
+                id="render-distance-slider"
+                type="range"
+                min="2"
+                max="32"
+                step="1"
+                value="18"
+                aria-label="Render distance"
+              />
+            </div>
+            <div class="mc-button full" tabindex="0" role="button">
+              <div id="music-volume" class="title">Music: 50%</div>
+              <input
+                id="music-volume-slider"
+                type="range"
+                min="0"
+                max="100"
+                step="1"
+                value="50"
+                aria-label="Music volume"
+              />
+            </div>
+            <div class="mc-button full" tabindex="0" role="button">
+              <div id="new-world" class="title">New World</div>
+            </div>
+            <div class="mc-button full" tabindex="0" role="button">
+              <div id="github" class="title">View GitHub repo</div>
+            </div>
+          </div>
+          <p id="seed-label"></p>
+          <p>by Kelvin Zhang</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  
+    <!-- Mobile touch controls -->
+    <div id="mobile-controls" hidden>
+      <div id="joystick-zone">
+        <div id="joystick-base"><div id="joystick-knob"></div></div>
+      </div>
+      <div id="look-zone"></div>
+      <div id="action-buttons">
+        <button type="button" id="btn-jump">JUMP</button>
+        <button type="button" id="btn-break">BREAK</button>
+        <button type="button" id="btn-place">PLACE</button>
+      </div>
+    </div>
+    <style>
+      html, body { touch-action: none; overscroll-behavior: none; }
+      #mobile-controls {
+        position: fixed; inset: 0; pointer-events: none; z-index: 50;
+      }
+      #mobile-controls:not([hidden]) { display: block; }
+      #joystick-zone {
+        position: absolute; left: 0; bottom: 0; width: 45%; height: 45%;
+        pointer-events: auto;
+      }
+      #joystick-base {
+        position: absolute; left: 28px; bottom: 28px;
+        width: 110px; height: 110px; border-radius: 50%;
+        background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.35);
+      }
+      #joystick-knob {
+        position: absolute; left: 50%; top: 50%; width: 48px; height: 48px;
+        margin: -24px 0 0 -24px; border-radius: 50%;
+        background: rgba(255,255,255,0.55);
+      }
+      #look-zone {
+        position: absolute; right: 0; top: 0; width: 55%; height: 100%;
+        pointer-events: auto;
+      }
+      #action-buttons {
+        position: absolute; right: 16px; bottom: 24px;
+        display: flex; flex-direction: column; gap: 10px;
+        pointer-events: auto;
+      }
+      #action-buttons button {
+        width: 72px; height: 72px; border-radius: 50%;
+        border: 2px solid rgba(255,255,255,0.4);
+        background: rgba(0,0,0,0.45); color: #fff; font-weight: 700;
+        font-size: 12px; touch-action: none;
+      }
+      #action-buttons button:active { background: rgba(255,255,255,0.25); }
+    </style>
+
+  </body>
+</html>
