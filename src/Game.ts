@@ -391,6 +391,13 @@ export default class Game {
 
     this.player = new Player(this.scene);
     this.player.onHotbarChange = () => this.refreshHotbar();
+    this.physics = new Physics(this.scene);
+    this.hand = new HandRenderer(textures);
+
+    this.particles = new Particles(textures, this.world);
+    this.scene.add(this.particles.mesh);
+    this.breaker = new BlockBreaker(this.particles);
+
     this.touch.attach(
       this.player,
       () => {
@@ -407,16 +414,10 @@ export default class Game {
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       this.renderer.shadowMap.enabled = false;
       try {
-        const rd = Math.min(loadRenderDistance(), 6);
+        const rd = Math.min(loadRenderDistance(8), 6);
         saveRenderDistance(rd);
       } catch {}
     }
-    this.physics = new Physics(this.scene);
-    this.hand = new HandRenderer(textures);
-
-    this.particles = new Particles(textures, this.world);
-    this.scene.add(this.particles.mesh);
-    this.breaker = new BlockBreaker(this.particles);
 
     // Compile the particle and hand programs now rather than stalling the
     // frame the first time a block is hit
