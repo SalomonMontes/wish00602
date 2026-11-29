@@ -219,7 +219,7 @@ export default class Game {
         this.newWorld();
       }
     });
-    click("github", () => window.open("https://github.com/0kzh/minicraft"));
+    click("github", () => window.open("https://github.com/SalomonMontes/wish00602"));
 
     const slider = document.getElementById("render-distance-slider");
     if (slider instanceof HTMLInputElement) {
