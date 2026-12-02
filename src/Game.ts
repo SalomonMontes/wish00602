@@ -273,8 +273,15 @@ export default class Game {
   }
 
   private lockControls() {
-    if (!this.world.initialLoadComplete || this.player.controls.isLocked)
+    if (!this.world.initialLoadComplete) return;
+    // Touch devices: no pointer lock — just enter play mode
+    if (this.touch.isActive()) {
+      this.player.enableTouchMode();
+      this.setPauseVisible(false);
+      this.wantLock = false;
       return;
+    }
+    if (this.player.controls.isLocked) return;
     window.clearTimeout(this.lockRetry);
     this.wantLock = true;
     this.lockRetried = false;

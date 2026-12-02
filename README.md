@@ -1,4 +1,4 @@
-# SykanCraft
+# WishCraft
 
 A web-based voxel sandbox built with THREE.js.
 

@@ -23,7 +23,10 @@ export class TouchControls {
   private onPlace: (() => void) | null = null;
 
   constructor() {
-    if (!window.matchMedia("(pointer: coarse)").matches) return;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const touchPoints = (navigator.maxTouchPoints || 0) > 0;
+    const small = Math.min(window.innerWidth, window.innerHeight) < 900;
+    if (!coarse && !(touchPoints && small)) return;
     this.active = true;
     const root = document.getElementById("mobile-controls");
     if (root) root.hidden = false;
